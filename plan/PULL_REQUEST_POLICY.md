@@ -62,4 +62,4 @@ Dependabot PRs: `dependencies` label (see [dependabot.yml](../.github/dependabot
 2. Title matches policy.
 3. Template completed.
 4. Labels applied (`type/*`, `priority/*`, `status/in-review`).
-5. `dotnet format` / build / test pass for `Repo.slnx` (Release).
+5. `bash scripts/verify-no-em-dash.sh`, `dotnet format` / build / test pass for `Repo.slnx` (Release).

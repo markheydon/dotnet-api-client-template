@@ -72,20 +72,32 @@ Keep [ADR-0001](adr/adr-0001-typed-http-client-and-di.md) (typed HTTP). Replace 
 |------|---------|
 | `AGENTS.md` | Operating rules for coding agents |
 | `.agents/skills/` | [Agent Skills](https://agentskills.io/specification) (`SKILL.md` per folder), including `extend-api-client` |
+| `.cursor/settings.json` | Enables official **dotnet-agent-skills** Cursor plugins (unpinned) |
+| `.cursor/rules/`, `.cursor/commands/` | Cursor-only conventions |
 
-**Cursor (optional):** [`.cursor/rules/`](.cursor/rules/) and [`.cursor/commands/`](.cursor/commands/). Remove if unused.
-
-**Dev Container (optional):** [`.devcontainer/devcontainer.json`](.devcontainer/devcontainer.json) includes `copilot-likes` and `cursor-cli`. Drop features you do not use.
-
-Keep `AGENTS.md` aligned with your services and skills.
+Keep `AGENTS.md` aligned with your services and skills. Remove Cursor assets if unused.
 
 ## 8. Dev Container and Codespaces
 
-Default Dev Container targets .NET 10 with `github-cli`. Open in Codespaces or Dev Containers, then build/test per [AGENTS.md](AGENTS.md).
+The default Dev Container targets .NET 10 and agent-oriented tooling pre-installed.
+Open in **GitHub Codespaces** or **Dev Containers**, then build/test per [AGENTS.md](AGENTS.md).
 
-**Lock file:** first build may create `.devcontainer/devcontainer-lock.json`. Commit for Dependabot `devcontainers` updates, or gitignore it.
+| Feature | Purpose |
+|---------|---------|
+| `dev-agent-tools` | `rg`, `fd`, `jq`, and similar CLI defaults for agents |
+| `github-cli`, `cursor-cli` | GitHub and Cursor CLI |
 
-**HTTPS on WSL:** after `dotnet dev-certs https --trust` in the container, run `scripts/export-dev-cert-for-windows-host.sh` and import on the Windows host (output under `.local/`, gitignored).
+Extensions: `ms-dotnettools.csdevkit`, `GitHub.vscode-github-actions`. `postStartCommand`: `dotnet dev-certs https --trust`.
+
+**Feature lock file:** the first successful Dev Container build may create `.devcontainer/devcontainer-lock.json`. Commit it if you want pinned features and Dependabot `devcontainers` updates; otherwise add it to `.gitignore`.
+
+**HTTPS from a Dev Container on WSL:** certs are set up via `.devcontainer/setup-dotnet-dev-cert.sh`. For the Windows host, run `scripts/export-dev-cert-for-windows-host.sh` and import the cert. Output goes under `.local/` (gitignored).
+
+#### Em dash CI rule
+
+```bash
+bash scripts/remove-no-em-dash-ci.sh
+```
 
 ### Optional: .NET Aspire / Spec Kit
 
