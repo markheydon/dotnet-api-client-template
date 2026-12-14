@@ -41,6 +41,7 @@ UK English in documentation, comments, and user-facing text. Do not use the em d
 | `extend-api-client` | Adding documented API operations (models, services, tests, docs) |
 | `create-architectural-decision-record` | Creating or major-updating an ADR |
 | `project-documentation` | Diátaxis and project-aware docs (README, `docs/`, NuGet readme, placement) |
+| `update-dependencies` | Updating dependency versions while respecting pinned SDK/TFM and framework-aligned release trains |
 | `code-review` | PR or branch review before merge (see `.cursor/commands/loop-code-review.md`) |
 | `implementation-guardrails` | Non-trivial SDK work, refactors, analyzer/build fixes - root-cause and proportionality discipline |
 | `dotnet-inspect` | Evidence-first .NET package and API investigation |
@@ -53,7 +54,7 @@ UK English in documentation, comments, and user-facing text. Do not use the em d
 | Implementation / architecture | `implementation-guardrails` + ADRs | `csharp-refactoring`, `csharp-expert`, `msbuild` for mechanical or build-specific work |
 | Pre-merge review | `code-review` | - |
 | Tests | `CONVENTIONS.md`, `.cursor/rules/testing.mdc` | `run-tests`, `platform-detection`, `code-testing`, `test-gap-analysis`; not `writing-mstest-tests` |
-| NuGet / CPM | Explicit user approval in this file | `convert-to-cpm` when maintaining `Directory.Packages.props` |
+| NuGet / CPM | Explicit user approval in this file for add/remove packages; version bumps follow `update-dependencies` | `convert-to-cpm` for CPM structure only |
 
 ### Curated plugin routing
 
@@ -72,14 +73,15 @@ UK English in documentation, comments, and user-facing text. Do not use the em d
 Do not add or remove NuGet packages unless the user has explicitly instructed that work. When implementation **does** introduce packages, or when you are explicitly maintaining central versions:
 
 - Add package versions only in `Directory.Packages.props`.
-- Pin each newly introduced package at the **latest stable version** available when it is added.
-- Before finishing dependency-related work, run `dotnet package list --outdated`, upgrade where appropriate, then run the full test suite after version changes.
+- Pin each newly introduced package at the **latest stable version** available when it is added, using the [`update-dependencies`](.agents/skills/update-dependencies/SKILL.md) skill for train-aware version selection (do not treat `dotnet package list --outdated` alone as sufficient; it reports feed-wide latest including incompatible trains).
+- After version changes, run the full test suite and the pull request verification commands in this file.
 
 ## Task Routing
 
 - **Code** (`src/`, `tests/`, `samples/`): `CONVENTIONS.md` and `extend-api-client` when adding API surface.
 - **Documentation** (`**/*.md` except `adr/`): `project-documentation` skill.
 - **ADRs** (`adr/*.md`): ADR skill only.
+- **Template governance sync** (downstream forks only): [sync-from-oss-template.md](.cursor/commands/sync-from-oss-template.md) when aligning with [csharp-oss-template](https://github.com/markheydon/csharp-oss-template) `main`.
 
 ## Not allowed without explicit instruction
 
@@ -111,13 +113,15 @@ All agent-authored pull requests require human review before merge.
 | Generic C# OSS scaffold | [csharp-oss-template](https://github.com/markheydon/csharp-oss-template) |
 | HTTP client SDK (this scaffold) | [dotnet-api-client-template](https://github.com/markheydon/dotnet-api-client-template) |
 
-For optional AppHost or Spec Kit tooling, see [TEMPLATE.md](TEMPLATE.md); they are usually unnecessary for a thin SDK.
+For optional AppHost or Spec Kit tooling, see [TEMPLATE.md](TEMPLATE.md); they are usually unnecessary for a thin SDK. Shared governance tiers: [plan/TEMPLATE_UPSTREAM.md](plan/TEMPLATE_UPSTREAM.md).
 
 ## Optional workflow removal
 
-### Em dash CI rule
+The `scripts/remove-no-em-dash-ci.sh` script is **one-time fork scaffolding**. See [`scripts/README.md`](scripts/README.md) and [`TEMPLATE.md`](TEMPLATE.md).
 
-Run:
+**In a downstream product repo:** when the user does not want the em-dash CI workflow, run the script once, then delete it and trim doc references. Do not describe remove scripts in `GOALS.md`, `SCOPE.md`, or ADRs.
+
+### Em dash CI rule
 
 ```bash
 bash scripts/remove-no-em-dash-ci.sh

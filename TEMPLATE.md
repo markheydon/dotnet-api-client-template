@@ -24,7 +24,7 @@ Generic OSS repos (Blazor, non-packable tools) should start from [csharp-oss-tem
 | `src/Acme.Client/` | Rename folder and `.csproj` |
 | `tests/Acme.Client.Tests/` | Rename folder, `.csproj`, and project reference |
 | `samples/Acme.Console/` | Rename if desired |
-| `README.md`, `GOALS.md`, `SCOPE.md` | Product title and boundaries |
+| `README.md`, `GOALS.md`, `SCOPE.md` | Product title and boundaries (replace template-maintainer goals/scope with product goals and scope) |
 | `.github/ISSUE_TEMPLATE/config.yml` | Contact links to your repo |
 | `SUPPORT.md`, `SECURITY.md` | Support routing and disclosure contact |
 | `plan/PULL_REQUEST_POLICY.md` | Assignee and examples if they should not point at `markheydon` |
@@ -94,6 +94,8 @@ Extensions: `ms-dotnettools.csdevkit`, `GitHub.vscode-github-actions`. `postStar
 **HTTPS from a Dev Container on WSL:** certs are set up via `.devcontainer/setup-dotnet-dev-cert.sh`. For the Windows host, run `scripts/export-dev-cert-for-windows-host.sh` and import the cert. Output goes under `.local/` (gitignored).
 
 #### Em dash CI rule
+
+See [scripts/README.md](scripts/README.md). In a product repo, delete the script after use and trim doc references.
 
 ```bash
 bash scripts/remove-no-em-dash-ci.sh

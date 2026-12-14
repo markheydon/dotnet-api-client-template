@@ -1,5 +1,9 @@
 # Contributing
 
+This repository is the **HTTP API client SDK** GitHub template. Shared OSS governance aligns with [csharp-oss-template](https://github.com/markheydon/csharp-oss-template); see [plan/TEMPLATE_UPSTREAM.md](plan/TEMPLATE_UPSTREAM.md).
+
+The `scripts/remove-no-em-dash-ci.sh` script is **template scaffolding** for forks. Downstream product repos should delete it after use; see [scripts/README.md](scripts/README.md).
+
 Read [GOALS.md](GOALS.md), [SCOPE.md](SCOPE.md), [CONVENTIONS.md](CONVENTIONS.md), and [VERSIONING.md](VERSIONING.md).
 
 ## Development

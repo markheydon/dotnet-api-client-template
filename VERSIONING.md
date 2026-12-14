@@ -1,7 +1,7 @@
 # Versioning Policy
 
-**Project:** Acme.Client
-**Last updated:** (date)
+**Project:** Acme.Client (rename after forking; see [TEMPLATE.md](TEMPLATE.md))
+**Last updated:** 2026-12-14
 
 ---
 

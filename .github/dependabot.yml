@@ -2,7 +2,7 @@ version: 2
 
 updates:
   - package-ecosystem: nuget
-    directory: "/"
+    directory: /
     schedule:
       interval: weekly
       day: monday
@@ -18,32 +18,19 @@ updates:
         update-types:
           - version-update:semver-major
     groups:
-      tests:
+      test-packages:
         patterns:
           - xunit*
+          - NSubstitute*
+          - coverlet*
           - Microsoft.NET.Test.Sdk
           - Microsoft.Testing.*
-          - coverlet*
-          - NSubstitute*
         update-types:
           - minor
           - patch
       microsoft-extensions:
         patterns:
           - Microsoft.Extensions.*
-        update-types:
-          - minor
-          - patch
-      azure:
-        patterns:
-          - Azure.*
-          - Microsoft.Azure.*
-        update-types:
-          - minor
-          - patch
-      opentelemetry:
-        patterns:
-          - OpenTelemetry.*
         update-types:
           - minor
           - patch
@@ -54,15 +41,9 @@ updates:
         update-types:
           - minor
           - patch
-      other:
-        patterns:
-          - "*"
-        update-types:
-          - minor
-          - patch
 
   - package-ecosystem: github-actions
-    directory: "/"
+    directory: /
     schedule:
       interval: weekly
       day: monday
@@ -83,7 +64,7 @@ updates:
           - patch
 
   - package-ecosystem: devcontainers
-    directory: "/"
+    directory: /
     schedule:
       interval: weekly
       day: monday
@@ -94,3 +75,10 @@ updates:
       - markheydon
     labels:
       - dependencies
+    groups:
+      devcontainers:
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
