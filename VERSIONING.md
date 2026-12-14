@@ -21,4 +21,5 @@ Tags `v*.*.*` trigger [release.yml](.github/workflows/release.yml): build, pack,
 
 | Date | Change | Reason |
 |---|---|---|
+| 2026-12-14 | Align with template governance port | OSS governance port |
 | (date) | Initial draft from dotnet-api-client-template | New repository |

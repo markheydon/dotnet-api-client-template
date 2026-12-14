@@ -71,9 +71,10 @@ Keep [ADR-0001](adr/adr-0001-typed-http-client-and-di.md) (typed HTTP). Replace 
 | Path | Purpose |
 |------|---------|
 | `AGENTS.md` | Operating rules for coding agents |
-| `.agents/skills/` | [Agent Skills](https://agentskills.io/specification) (`SKILL.md` per folder), including `extend-api-client` |
+| `.agents/skills/` | [Agent Skills](https://agentskills.io/specification) (`SKILL.md` per folder), including `extend-api-client` and `update-dependencies` |
 | `.cursor/settings.json` | Enables official **dotnet-agent-skills** Cursor plugins (unpinned) |
-| `.cursor/rules/`, `.cursor/commands/` | Cursor-only conventions |
+| `.cursor/rules/`, `.cursor/commands/` | Cursor-only conventions; downstream sync via `sync-from-oss-template` |
+| `plan/TEMPLATE_UPSTREAM.md` | Tier manifest when aligning a product fork with [csharp-oss-template](https://github.com/markheydon/csharp-oss-template) |
 
 Keep `AGENTS.md` aligned with your services and skills. Remove Cursor assets if unused.
 

@@ -1,5 +1,7 @@
 # Release runbook
 
+Semantic versioning policy: [VERSIONING.md](../VERSIONING.md).
+
 1. Set `<Version>` in `src/Acme.Client/Acme.Client.csproj`.
 2. Merge to `main`.
 3. Configure NuGet Trusted Publishing and `NUGET_USER` secret.

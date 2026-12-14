@@ -30,7 +30,7 @@ dotnet test Repo.slnx -c Release --no-build
 | `plan/TEMPLATE_UPSTREAM.md` | Downstream sync manifest (shared governance from [csharp-oss-template](https://github.com/markheydon/csharp-oss-template)) |
 | `src/Acme.Client/` | Packable SDK (`net8.0` + `net10.0`) |
 | `samples/Acme.Console/` | Optional live smoke sample |
-| `docs/` | Consumer documentation (GitHub Pages) |
+| `docs/` | Consumer documentation scaffold ([index](docs/README.md), GitHub Pages) |
 | `plan/` | Maintainer HTTP map, release, and PR policy |
 | `adr/` | Architectural decision records |
 

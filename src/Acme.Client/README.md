@@ -22,6 +22,6 @@ var status = await client.Status.GetAsync();
 
 ## Documentation
 
-Consumer docs: replace with your GitHub Pages URL.
+Consumer guides: configure GitHub Pages from `docs/` and set `PackageProjectUrl` in the `.csproj`. While using this template, see the [docs scaffold](../../docs/) and [TEMPLATE.md](../../TEMPLATE.md).
 
-Source: [github.com/markheydon/your-api-client](https://github.com/markheydon/your-api-client)
+Source (after fork): replace with your repository URL.

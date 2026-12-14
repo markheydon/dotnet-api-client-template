@@ -6,6 +6,10 @@ The `scripts/remove-no-em-dash-ci.sh` script is **template scaffolding** for for
 
 Read [GOALS.md](GOALS.md), [SCOPE.md](SCOPE.md), [CONVENTIONS.md](CONVENTIONS.md), and [VERSIONING.md](VERSIONING.md).
 
+## Template maintainers (this repository)
+
+Shared governance tiers and paths to port from [csharp-oss-template](https://github.com/markheydon/csharp-oss-template) `main` are listed in [plan/TEMPLATE_UPSTREAM.md](plan/TEMPLATE_UPSTREAM.md). Product forks use [.cursor/commands/sync-from-oss-template.md](.cursor/commands/sync-from-oss-template.md).
+
 ## Development
 
 ```bash
