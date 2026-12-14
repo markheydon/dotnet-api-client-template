@@ -2,8 +2,8 @@
 
 # Conventions
 
-**Project:** Acme.Client
-**Last updated:** (date)
+**Project:** dotnet-api-client-template (sample code uses **Acme.Client** until renamed per [TEMPLATE.md](TEMPLATE.md))
+**Last updated:** 2026-12-14
 
 When in doubt, follow this file. Significant architecture changes need an ADR.
 

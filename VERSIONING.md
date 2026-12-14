@@ -1,7 +1,7 @@
 # Versioning Policy
 
-**Project:** Acme.Client
-**Last updated:** (date)
+**Project:** Acme.Client (rename after forking; see [TEMPLATE.md](TEMPLATE.md))
+**Last updated:** 2026-12-14
 
 ---
 
@@ -21,4 +21,5 @@ Tags `v*.*.*` trigger [release.yml](.github/workflows/release.yml): build, pack,
 
 | Date | Change | Reason |
 |---|---|---|
+| 2026-12-14 | Align with template governance port | OSS governance port |
 | (date) | Initial draft from dotnet-api-client-template | New repository |

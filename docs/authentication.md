@@ -1,8 +1,10 @@
 # Authentication
 
-Replace this page with your upstream API's auth model (API key header, OAuth, and similar).
+Replace this page with your upstream API's auth model when you fork the template.
 
-The template uses an optional API key on `AcmeClientOptions.ApiKey`. When set, `RestClient` attaches it according to your API contract (query or header - implement in `HttpClientConfiguration` / `RestClient`).
+## Template behaviour
+
+The sample SDK uses an optional API key on `AcmeClientOptions.ApiKey`. When set, `RestClient` appends an `api_key` query parameter on each request (see [plan/API_HTTP_REFERENCE.md](../plan/API_HTTP_REFERENCE.md)). Rename the parameter or move to a header in your fork if the real API differs.
 
 ## SDK usage
 
@@ -22,7 +24,7 @@ Treat credentials as secrets. Do not commit them to source control.
 ## Environment variables (samples)
 
 | Variable | Purpose |
-|----------|---------|
+| --- | --- |
 | `ACME_API_KEY` | API key for [`samples/Acme.Console`](../samples/Acme.Console/Program.cs) |
 
 Default CI jobs use mocked HTTP only. Add optional live smoke workflows in the child repository when needed.

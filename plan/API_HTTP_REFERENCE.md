@@ -1,6 +1,12 @@
 # HTTP API reference (maintainer)
 
-Template reference for extending `Acme.Client`. Replace paths, envelopes, and auth with your upstream API.
+Template reference for extending `Acme.Client`. Replace paths, envelopes, and auth with your upstream API. Consumer summary: [docs/api-coverage.md](../docs/api-coverage.md).
+
+## Operations (template)
+
+| Upstream (example) | SDK | Notes |
+| --- | --- | --- |
+| `GET /v1/status` (relative path `status`) | `IStatusService.GetAsync` | Replace with real endpoints |
 
 ## HTTP (`RestClient`)
 

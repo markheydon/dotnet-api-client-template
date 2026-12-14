@@ -24,7 +24,7 @@ Generic OSS repos (Blazor, non-packable tools) should start from [csharp-oss-tem
 | `src/Acme.Client/` | Rename folder and `.csproj` |
 | `tests/Acme.Client.Tests/` | Rename folder, `.csproj`, and project reference |
 | `samples/Acme.Console/` | Rename if desired |
-| `README.md`, `GOALS.md`, `SCOPE.md` | Product title and boundaries |
+| `README.md`, `GOALS.md`, `SCOPE.md` | Product title and boundaries (replace template-maintainer goals/scope with product goals and scope) |
 | `.github/ISSUE_TEMPLATE/config.yml` | Contact links to your repo |
 | `SUPPORT.md`, `SECURITY.md` | Support routing and disclosure contact |
 | `plan/PULL_REQUEST_POLICY.md` | Assignee and examples if they should not point at `markheydon` |
@@ -71,9 +71,10 @@ Keep [ADR-0001](adr/adr-0001-typed-http-client-and-di.md) (typed HTTP). Replace 
 | Path | Purpose |
 |------|---------|
 | `AGENTS.md` | Operating rules for coding agents |
-| `.agents/skills/` | [Agent Skills](https://agentskills.io/specification) (`SKILL.md` per folder), including `extend-api-client` |
+| `.agents/skills/` | [Agent Skills](https://agentskills.io/specification) (`SKILL.md` per folder), including `extend-api-client` and `update-dependencies` |
 | `.cursor/settings.json` | Enables official **dotnet-agent-skills** Cursor plugins (unpinned) |
-| `.cursor/rules/`, `.cursor/commands/` | Cursor-only conventions |
+| `.cursor/rules/`, `.cursor/commands/` | Cursor-only conventions; downstream sync via `sync-from-oss-template` |
+| `plan/TEMPLATE_UPSTREAM.md` | Tier manifest when aligning a product fork with [csharp-oss-template](https://github.com/markheydon/csharp-oss-template) |
 
 Keep `AGENTS.md` aligned with your services and skills. Remove Cursor assets if unused.
 
@@ -94,6 +95,8 @@ Extensions: `ms-dotnettools.csdevkit`, `GitHub.vscode-github-actions`. `postStar
 **HTTPS from a Dev Container on WSL:** certs are set up via `.devcontainer/setup-dotnet-dev-cert.sh`. For the Windows host, run `scripts/export-dev-cert-for-windows-host.sh` and import the cert. Output goes under `.local/` (gitignored).
 
 #### Em dash CI rule
+
+See [scripts/README.md](scripts/README.md). In a product repo, delete the script after use and trim doc references.
 
 ```bash
 bash scripts/remove-no-em-dash-ci.sh
